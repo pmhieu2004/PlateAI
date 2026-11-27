@@ -1,0 +1,20 @@
+{
+  "name": "morsetechlab-yolov11n-license-plate",
+  "version": "v1n-main-0f8dc03-opset12",
+  "task": "license-plate-detection",
+  "input_size": 640,
+  "imgsz": 640,
+  "class_names": [
+    "license_plate"
+  ],
+  "source": "https://huggingface.co/morsetechlab/yolov11-license-plate-detection",
+  "source_file": "license-plate-finetune-v1n.pt",
+  "source_sha256": "0aec75976c56eb6f26dfb274c430620ec65137915ff1ae47c3a48c7af8afb7b2",
+  "export": "Ultralytics static ONNX, opset 12, simplify=true",
+  "license": "AGPL-3.0",
+  "notes": "Re-exported for OpenCV DNN compatibility. Upstream warns that metrics are inflated by train/test contamination.",
+  "runtime_name": ".license_plate_detector.onnx.cb5cf9606ee54157a0d5364b8d5c59bc:onnx",
+  "sha256": "ea153b5c33281b910f5cfc331163b606aa926b8e5e20f66bf21e5a31673e2a6f",
+  "size_bytes": 10604620,
+  "uploaded_at": "2026-11-16T16:05:14.903736+00:00"
+}

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+tests/
+*.pyc
+training/sources/
+training/runs/
+training/real-*/
+training/*.zip
+models/candidates/
+

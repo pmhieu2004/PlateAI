@@ -1,0 +1,6 @@
+-r requirements.txt
+ultralytics>=8.3,<9
+pyyaml>=6,<7
+onnx>=1.12,<2
+onnxruntime>=1.18,<2
+onnxslim>=0.1.82,<1

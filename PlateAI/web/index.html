@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlateAI · AI Recognition Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235b46e8'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' font-family='Arial' font-weight='700' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css?v=20261117-unified">
+  <link rel="stylesheet" href="/responsive-fixes.css?v=20261117-unified">
+  <link rel="stylesheet" href="/studio.css?v=20261127-real-appearance">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <section id="loginView" class="login-shell">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">P</div>
+      <p class="eyebrow">HỆ THỐNG ALPR</p>
+      <h1>PlateAI</h1>
+      <p>Nhận diện biển số có bằng chứng, hậu kiểm và truy vết mô hình.</p>
+      <label>Tên đăng nhập<input id="username" value="admin" autocomplete="username" required></label>
+      <label>Mật khẩu<input id="password" type="password" value="Admin@123" autocomplete="current-password" required></label>
+      <button class="primary" type="submit">Đăng nhập</button>
+      <small>Tài khoản phát triển mặc định được cấu hình qua biến môi trường.</small>
+    </form>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span>PA</span><div><b>PlateAI</b><small>ALPR Dark Studio</small></div></div>
+      <nav aria-label="Điều hướng chính">
+        <p class="nav-label">VẬN HÀNH</p>
+        <button class="nav active" data-page="dashboard"><i data-icon="grid"></i><span>Tổng quan</span></button>
+        <button class="nav" data-page="recognize"><i data-icon="spark"></i><span>Trung tâm xử lý AI</span></button>
+        <button class="nav" data-page="cameras"><i data-icon="camera"></i><span>Nguồn đầu vào</span><em id="cameraNavCount">0</em></button>
+        <button class="nav" data-page="history" data-review="true"><i data-icon="shield"></i><span>Trung tâm hậu kiểm</span><em id="reviewNavCount" class="amber">0</em></button>
+        <p class="nav-label">DỮ LIỆU & AI</p>
+        <button class="nav" data-page="history"><i data-icon="file"></i><span>Lịch sử nhận diện</span></button>
+        <button class="nav" data-page="quality"><i data-icon="chart"></i><span>Phân tích chất lượng</span></button>
+        <button class="nav" data-page="models"><i data-icon="settings"></i><span>Mô hình & cấu hình AI</span></button>
+      </nav>
+      <div class="sidebar-foot"><div class="health-dot"></div><div><b id="engineStatus">Đang kết nối hệ thống</b><small>Nhận diện biển số cục bộ</small></div></div>
+      <div class="sidebar-profile"><span class="avatar" id="sidebarAvatar">PA</span><div><b id="sidebarUser">PlateAI</b><small>Không gian vận hành</small></div><span class="profile-chevron">⌄</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">HỆ THỐNG ALPR <span>/</span> <strong id="pageEyebrow">TỔNG QUAN</strong></p><div class="title-row"><h1 id="pageTitle">Trung tâm điều hành</h1><span id="studioActivity" class="live-badge hidden"><span class="health-dot"></span><span id="studioActivityLabel">AI SẴN SÀNG</span></span></div><p id="pageSubtitle" class="page-subtitle">Tổng hợp trạng thái camera, AI và các tác vụ cần xử lý.</p></div>
+        <div class="topbar-actions"><div class="system-status"><span class="local-ring">LOCAL</span><div><b id="connectionLabel">Đang kết nối</b><small>Xử lý ảnh trên máy chủ nội bộ</small></div></div><button id="reviewBell" class="icon-button review-bell" data-go="history" data-review="true" aria-label="Thông báo hậu kiểm"><i data-icon="bell"></i></button><div class="user-box"><span class="avatar" id="userAvatar">PA</span><div><b id="userName">—</b><small id="userRole">—</small></div><button id="logoutButton" title="Đăng xuất" aria-label="Đăng xuất"><i data-icon="logout"></i></button></div></div>
+      </header>
+
+      <section id="page-dashboard" class="page active">
+        <div class="hero">
+          <div class="hero-copy"><p class="eyebrow">TRUNG TÂM ĐIỀU HÀNH</p><h2>Chào buổi làm việc, <span id="greetingName">bạn</span></h2><p id="dashboardSummary">Theo dõi nguồn dữ liệu, nhận diện biển số và xác minh kết quả tại một nơi.</p><div class="hero-actions"><button class="primary" data-go="recognize"><i data-icon="spark"></i>Mở Studio xử lý AI</button><button class="secondary" data-go="history" data-review="true"><i data-icon="shield"></i>Chờ hậu kiểm <span id="heroReviewCount">0</span></button><button class="secondary" data-go="history"><i data-icon="database"></i>Dữ liệu đã lưu</button></div></div>
+          <div class="ai-orbit" aria-label="Pipeline nhận diện AI"><div class="orbit-core"><b>AI</b><span>SẴN SÀNG</span></div><span class="orbit-tag tag-detect">Phát hiện <b>VÙNG BIỂN</b></span><span class="orbit-tag tag-ocr">OCR <b>ĐỌC KÝ TỰ</b></span><span class="orbit-tag tag-class">Phân loại <b>MÀU & KIỂU</b></span></div>
+        </div>
+        <div class="metric-grid">
+          <article><div class="metric-icon blue"><i data-icon="layers"></i></div><div><span>TỔNG KẾT QUẢ ĐÃ LƯU</span><b id="metricTotal">—</b><small>Theo dữ liệu hiện có</small></div></article>
+          <article><div class="metric-icon green"><i data-icon="check"></i></div><div><span>TỶ LỆ ĐÃ XÁC NHẬN</span><b id="metricVerified">—</b><small>Đã xác nhận hoặc hiệu chỉnh</small></div></article>
+          <article><div class="metric-icon amber"><i data-icon="shield"></i></div><div><span>CHỜ HẬU KIỂM</span><b id="metricReview">—</b><small>Ưu tiên kiểm tra</small></div></article>
+          <article><div class="metric-icon purple"><i data-icon="clock"></i></div><div><span>THỜI GIAN XỬ LÝ TB</span><b id="metricLatency">—</b><small>Trên các kết quả đã lưu</small></div></article>
+        </div>
+        <div class="dashboard-columns">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">CAMERA ĐÃ CẤU HÌNH</p><h3>Danh mục nguồn đầu vào</h3></div><button class="link-button" data-go="cameras">Quản lý nguồn →</button></div><div id="dashboardCameras" class="camera-cards"><p class="empty">Đang tải nguồn đầu vào…</p></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">TRỢ LÝ AI</p><h3>Gợi ý vận hành</h3></div><span class="assistant-icon">✦</span></div><div class="insight-box"><b id="insightTitle">Sẵn sàng cho lượt nhận diện mới</b><p id="insightText">Tải ảnh hoặc kết nối camera để bắt đầu.</p><button class="link-button" data-go="history" data-review="true">Đi tới trung tâm hậu kiểm →</button></div><div id="currentConfig" class="config-summary">Đang tải cấu hình…</div></article>
+        </div>
+        <article class="panel dashboard-camera-panel"><div class="panel-head"><div><p class="eyebrow">DỮ LIỆU NHẬN DIỆN</p><h3>Kết quả gần nhất</h3></div><button class="link-button" data-go="history">Xem lịch sử →</button></div><div id="recentResults" class="result-list empty">Chưa có dữ liệu.</div></article>
+      </section>
+
+      <section id="page-recognize" class="page">
+        <div class="studio-layout">
+          <article class="panel vision-panel">
+            <div class="panel-head"><div class="vision-source"><span class="metric-icon blue"><i data-icon="camera"></i></span><div><h3 id="visionSourceName">Nguồn nhận diện</h3><p id="visionSourceMeta">Ảnh · Video · Webcam</p></div></div><div class="vision-actions"><label class="button-link upload-shortcut" for="imageInput"><i data-icon="upload"></i>Tải ảnh xe</label><button id="visionFullscreen" class="icon-button" type="button" aria-label="Mở ảnh toàn màn hình"><i data-icon="expand"></i></button></div></div>
+            <div class="vision-stage" id="visionStage"><div class="vision-hud"><span>THỊ GIÁC AI <b id="visionStateLabel">CHỜ ĐẦU VÀO</b></span><span id="studioClock">—</span></div><div id="visionPlaceholder" class="vision-placeholder"><div class="scan-reticle"><i data-icon="scan"></i></div><h3>Mỗi biển số, một bằng chứng</h3><p>Tải ảnh phương tiện để phát hiện vùng biển số,<br>trích xuất ký tự và kiểm tra độ tin cậy.</p><label for="imageInput" class="primary"><i data-icon="upload"></i>Chọn ảnh đầu tiên</label><small>JPG, PNG, WEBP, BMP · Tối đa 20 ảnh</small></div><img id="visionImage" class="hidden" alt="Ảnh phương tiện đang nhận diện"><div id="visionBox" class="vision-box hidden"><span id="visionBoxLabel"></span></div><div class="vision-bottom"><span class="health-dot"></span><span id="visionCaption">Sẵn sàng nhận ảnh đầu vào</span><span class="vision-mode">AI VISION ENGINE</span></div></div>
+            <div id="visionThumbnails" class="vision-thumbnails"></div>
+            <div class="vision-footer"><span><i data-icon="shield"></i> Mỗi nguồn chỉ lưu 1 kết quả tốt nhất</span><div class="vision-actions"><button class="primary" id="recognizeButton" disabled>Chạy nhận diện</button><button class="link-button" data-go="cameras">Dùng camera →</button></div></div>
+          </article>
+          <article class="panel analysis-panel"><div class="panel-head"><div><p class="eyebrow">VÙNG PHÁT HIỆN ĐANG CHỌN</p><h3 id="analysisPlate" class="plate-heading">Chưa có kết quả</h3></div><span id="analysisStatus" class="status-pill">Chờ xử lý</span></div><div class="analysis-step"><span class="step-number">01</span><div><h4>Phát hiện vùng biển số</h4><div class="crop-preview" id="analysisCrop"><i data-icon="scan"></i><span>Ảnh cắt sẽ hiển thị tại đây</span></div><p id="analysisDetector" class="step-note">Tọa độ và độ tin cậy từ mô hình phát hiện</p></div></div><div class="analysis-step"><span class="step-number">02</span><div><h4>Bộ máy trích xuất OCR</h4><label class="data-label">CHUỖI OCR GỐC</label><div class="ocr-value" id="analysisRaw">—</div><label class="data-label">CHUỖI CHUẨN HÓA</label><div class="ocr-value normalized" id="analysisNormalized">—</div><div class="confidence-line"><span>Độ tin cậy OCR</span><b id="analysisConfidence">—</b></div><div class="confidence-track"><span id="analysisConfidenceBar"></span></div></div></div><div class="analysis-step"><span class="step-number">03</span><div><h4>Phân loại & xác minh</h4><div class="classification-tags"><span id="analysisColor">Màu biển: —</span><span id="analysisType">Bố cục: —</span></div><p class="step-note" id="analysisTiming">Thời gian xử lý: —</p></div></div><div class="analysis-notice"><i data-icon="shield"></i><div><b id="analysisNoticeTitle">Bằng chứng từ dữ liệu thực</b><p id="analysisNoticeText">Kết quả AI và trạng thái xác minh xuất hiện sau khi xử lý ảnh.</p></div></div><button id="studioDetailButton" class="secondary full" disabled>Xem bằng chứng & hậu kiểm →</button></article>
+        </div>
+        <div class="workspace-grid">
+          <article class="panel upload-panel">
+            <div class="panel-head"><div><h3>Tải ảnh tĩnh</h3><p>JPG, PNG, WEBP hoặc BMP. Tối đa 20 ảnh mỗi lượt.</p></div></div>
+            <label id="dropZone" class="drop-zone"><input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" multiple><span>＋</span><b>Chọn hoặc kéo ảnh vào đây</b><small>Ảnh được kiểm tra chữ ký, kích thước và mã SHA-256.</small></label>
+            <div id="selectedFiles" class="selected-files"></div>
+          </article>
+          <article class="panel processing-panel">
+            <div class="panel-head"><div><p class="eyebrow">KẾT QUẢ</p><h3>Bằng chứng nhận diện</h3><p>Kết quả trống được giữ nguyên khi OCR chưa khả dụng.</p></div></div>
+            <div id="processingState" class="processing-state" role="status" aria-live="polite"><div class="empty-visual">AI</div><p>Chọn ảnh để bắt đầu.</p></div>
+            <div id="recognitionResults" class="recognition-results"></div>
+          </article>
+        </div>
+        <article class="panel" style="margin-top:20px">
+          <div class="panel-head"><div><h3>Xử lý video</h3><p>Lấy mẫu trải đều toàn video, bỏ ảnh mờ và chỉ lưu kết quả tốt nhất. Chọn quét kỹ nếu biển số chỉ xuất hiện thoáng qua.</p></div></div>
+          <form id="videoForm" class="filters"><input id="videoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-msvideo" required aria-label="Video cần nhận diện"><select id="videoBudget" aria-label="Tốc độ xử lý video"><option value="60">Nhanh · tối đa 60 khung</option><option value="150">Cân bằng · tối đa 150 khung</option><option value="300">Quét kỹ · tối đa 300 khung</option></select><input id="videoSample" type="number" min="1" max="60" value="5" title="Khoảng cách tối thiểu giữa hai khung được nhận diện" aria-label="Lấy mẫu tối thiểu mỗi N khung hình"><button class="primary">Chạy video</button></form>
+          <div id="videoStatus" class="config-summary">Chưa chọn video.</div>
+        </article>
+      </section>
+
+      <section id="page-quality" class="page"><article class="panel"><div class="panel-head"><div><p class="eyebrow">CHẤT LƯỢNG NHẬN DIỆN</p><h3>Phân bố trạng thái kết quả</h3><p>Thống kê từ toàn bộ dữ liệu hiện có.</p></div><button class="link-button" data-go="history">Kiểm tra dữ liệu →</button></div><div id="qualityBreakdown" class="quality-breakdown"></div><p class="step-note">Độ tin cậy OCR là điểm do mô hình trả về. Độ chính xác thực tế cần được đánh giá trên tập dữ liệu có nhãn.</p></article></section>
+      <section id="page-history" class="page">
+        <article class="panel">
+          <div class="panel-head"><div><h3>Kết quả và hậu kiểm</h3><p>Kết quả AI gốc không bị ghi đè khi người dùng chỉnh sửa.</p></div><div class="export-actions"><a id="exportCsv" class="button-link" href="#">CSV</a><a id="exportXlsx" class="button-link" href="#">Excel</a><a id="exportJson" class="button-link" href="#">JSON</a></div></div>
+          <form id="filterForm" class="filters"><input id="plateFilter" placeholder="Tìm biển số…"><select id="statusFilter"><option value="">Tất cả trạng thái</option><option value="pending">Cần hậu kiểm</option><option value="confirmed">Đã xác nhận</option><option value="corrected">Đã hiệu chỉnh</option><option value="rejected">Không hợp lệ</option></select><button class="secondary">Lọc</button></form>
+          <div class="bulk-actions"><label><input id="selectAllResults" type="checkbox"> Chọn tất cả</label><span id="selectedResultCount">0 đã chọn</span><button id="approveSelected" class="secondary" type="button" disabled>Duyệt đã chọn</button><button id="deleteSelected" class="danger-button" type="button" disabled>Xóa đã chọn</button><button id="approveAll" class="secondary" type="button">Duyệt tất cả</button><button id="deleteAll" class="danger-button" type="button">Xóa tất cả</button></div>
+          <div class="table-wrap"><table><thead><tr><th class="selection-cell"><span class="sr-only">Chọn</span></th><th>Thời gian</th><th>Biển số</th><th>Confidence</th><th>Nguồn</th><th>Trạng thái</th><th></th></tr></thead><tbody id="historyBody"><tr><td colspan="7">Chưa có dữ liệu.</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section id="page-models" class="page">
+        <article class="panel appearance-model-panel">
+          <div class="panel-head"><div><p class="eyebrow">PHÂN LOẠI BIỂN SỐ</p><h3>Màu biển &amp; bố cục 1 dòng / 2 dòng</h3><p>Kết quả đánh giá trên ảnh thật được tách riêng khỏi dữ liệu huấn luyện.</p></div></div>
+          <div id="appearanceRuntime" class="config-summary" aria-live="polite">Đang kiểm tra mô hình phân loại…</div>
+        </article>
+        <div class="two-column">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">MODEL REGISTRY</p><h3>Mô hình đã đăng ký</h3><p>Không hiển thị tên mô hình minh họa như kết quả thực nghiệm.</p></div></div><div id="modelList" class="model-list"></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">CONFIGURATION</p><h3>Ngưỡng xử lý</h3><p>Mỗi lần lưu tạo một phiên bản cấu hình mới.</p></div></div><form id="configForm" class="config-form"><label>Tên phiên bản<input id="configName" required></label><label>Ngưỡng phát hiện <output id="detectorOutput">0.55</output><input id="detectorThreshold" type="range" min="0" max="1" step="0.01"></label><label>Ngưỡng OCR <output id="ocrOutput">0.60</output><input id="ocrThreshold" type="range" min="0" max="1" step="0.01"></label><label>Ngưỡng hậu kiểm <output id="reviewOutput">0.75</output><input id="reviewThreshold" type="range" min="0" max="1" step="0.01"></label><label>Lấy mẫu video mỗi N khung hình<input id="sampleFrames" type="number" min="1" max="300"></label><button class="primary">Lưu cấu hình mới</button></form></article>
+        </div>
+        <article class="panel" style="margin-top:20px">
+          <div class="panel-head"><div><p class="eyebrow">YOLO UNIFIED MODEL</p><h3>Một model cho toàn bộ nhận diện biển số</h3><p>Một ONNX duy nhất phát hiện vùng biển, đọc 36 ký tự và phân loại màu trắng, vàng, xanh, đỏ cùng kiểu một/hai dòng.</p></div><div class="export-actions"><button class="secondary" id="exportUnifiedDataset">Xuất dataset YOLO hợp nhất</button></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+            <div><h4>YOLO hợp nhất đang hoạt động</h4><div id="unifiedRuntime" class="config-summary">Đang kiểm tra model…</div></div>
+            <div><h4>Dữ liệu huấn luyện</h4><div id="trainingDatasetStatus" class="config-summary">Đang thống kê dữ liệu…</div></div>
+            <form id="unifiedUploadForm" class="config-form">
+              <h4>Import một model ONNX</h4>
+              <label>Tên model<input id="unifiedModelName" value="Vietnam unified license plate YOLO" required></label>
+              <label>Phiên bản<input id="unifiedModelVersion" placeholder="v1.0.0" required></label>
+              <label>File ONNX duy nhất<input id="unifiedModelFile" type="file" accept=".onnx,application/octet-stream" required></label>
+              <button class="primary">Kiểm tra và kích hoạt</button>
+            </form>
+          </div>
+        </article>
+      </section>
+
+      <section id="page-cameras" class="page">
+        <div class="two-column">
+          <article class="panel"><div class="panel-head"><div><h3>Danh sách camera</h3><p>Địa chỉ kết nối được che trên giao diện.</p></div></div><div id="cameraList" class="model-list"></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">ADMIN</p><h3>Thêm camera</h3><p>Không nhúng tên người dùng hoặc mật khẩu vào URL.</p></div></div><form id="cameraForm" class="config-form"><label>Mã camera<input id="cameraCode" required placeholder="CAM-A01"></label><label>Tên camera<input id="cameraName" required placeholder="Cổng A"></label><label>Địa chỉ luồng<input id="cameraUrl" required placeholder="rtsp://camera.local/stream"></label><label>Giới hạn FPS<input id="cameraFps" type="number" min="1" max="30" value="5"></label><button class="primary">Lưu camera</button></form></article>
+        </div>
+        <article class="panel" style="margin-top:20px">
+          <div class="panel-head"><div><p class="eyebrow">CAMERA LAPTOP</p><h3>Nhận diện trực tiếp từ webcam</h3><p>Mỗi lần nhận diện chụp một cụm 5 frame, bỏ kết quả sai cấu trúc và chọn biển rõ nhất.</p></div><div class="export-actions"><button class="secondary" id="startLaptopCamera">Bật camera</button><button class="secondary" id="stopLaptopCamera" disabled>Dừng</button><button class="primary" id="captureLaptopCamera" disabled>Chụp 5 frame và nhận diện</button></div></div>
+          <div class="laptop-camera-grid"><div><video id="laptopCameraPreview" autoplay playsinline muted></video><canvas id="laptopCameraCanvas" class="hidden"></canvas><div id="laptopCameraStatus" class="config-summary">Camera chưa bật.</div></div><div id="laptopCameraResults" class="result-list empty">Chưa có kết quả camera.</div></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="resultDialog">
+    <button class="dialog-close" id="closeDialog">×</button>
+    <div id="resultDetail"></div>
+  </dialog>
+  <script src="/studio.js?v=20261127-real-appearance"></script>
+  <script src="/app.js?v=20261127-real-appearance"></script>
+</body>
+</html>
+

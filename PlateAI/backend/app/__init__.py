@@ -1,0 +1,2 @@
+"""PlateAI backend application."""
+

@@ -1,0 +1,45 @@
+name: plateai-local
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: plateai
+      POSTGRES_USER: plateai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run START_WINDOWS.cmd or start.sh first}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U plateai -d plateai"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    environment:
+      APP_SECRET: ${APP_SECRET:?Run START_WINDOWS.cmd or start.sh first}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Run START_WINDOWS.cmd or start.sh first}
+      DATABASE_URL: postgresql+psycopg://plateai:${POSTGRES_PASSWORD}@db:5432/plateai
+      STORAGE_DIR: /app/data/storage
+      DETECTOR_MODEL_PATH: /app/models/license_plate_detector.onnx
+      CHARACTER_MODEL_PATH: /app/models/license_plate_characters.onnx
+      CLASSIFIER_MODEL_PATH: /app/models/license_plate_classifier.onnx
+    volumes:
+      - evidence:/app/data/storage
+      - ./models:/app/models
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+volumes:
+  database:
+  evidence:

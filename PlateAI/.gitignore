@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+training/runs/
+training/sources/
+training/real-*/
+models/candidates/
+models/backups/
+dist/
+*.log
+.DS_Store
+Thumbs.db

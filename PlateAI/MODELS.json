@@ -1,0 +1,29 @@
+[
+  {
+    "file": "models/license_plate_detector.onnx",
+    "name": "morsetechlab-yolov11n-license-plate",
+    "version": "v1n-main-0f8dc03-opset12",
+    "sha256": "ea153b5c33281b910f5cfc331163b606aa926b8e5e20f66bf21e5a31673e2a6f",
+    "size_bytes": 10604620,
+    "source": "https://huggingface.co/morsetechlab/yolov11-license-plate-detection",
+    "license": "AGPL-3.0"
+  },
+  {
+    "file": "models/license_plate_characters.onnx",
+    "name": "LiteALPR-SVTR26-Tiny",
+    "version": "main-d1d41b3",
+    "sha256": "cbd50929d59f6c24f500d1d499fdc7719533186ed2713e3f86541b379955a7c7",
+    "size_bytes": 17053234,
+    "source": "https://huggingface.co/anhone3/LiteALPR",
+    "license": "AGPL-3.0"
+  },
+  {
+    "file": "models/license_plate_classifier.onnx",
+    "name": "PlateAI Real Appearance",
+    "version": "real-appearance-20261127-v3",
+    "sha256": "bb29f62e444a17b9de02104f33b79fbbb55c90133604c30503b105d98bc72abb",
+    "size_bytes": 459561,
+    "source": null,
+    "license": null
+  }
+]
